@@ -306,21 +306,41 @@ interface ProjectSelectProps {
 interface AnimatedLettersProps {
   text: string;
   delayOffset?: number;
+  stagger?: number;
   className?: string;
 }
 
-function AnimatedLetters({ text, delayOffset = 0, className = "" }: AnimatedLettersProps) {
+function AnimatedLetters({ text, delayOffset = 0, stagger = 30, className = "" }: AnimatedLettersProps) {
+  let letterOffset = 0;
+  const segments = text.split(/(\s+)/);
+
   return (
-    <span aria-hidden="true" className={className}>
-      {Array.from(text).map((letter, index) => (
-        <span
-          key={index}
-          className="hero-letter"
-          style={{ animationDelay: `${delayOffset + index * 30}ms` }}
-        >
-          {letter === " " ? "\u00a0" : letter}
+    <span className={className}>
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true">
+          {segments.map((segment, segmentIndex) => {
+            if (/^\s+$/.test(segment)) {
+              return <span key={`space-${segmentIndex}`}>{segment}</span>;
+            }
+
+            const segmentOffset = letterOffset;
+            const letters = Array.from(segment);
+            letterOffset += letters.length;
+            return (
+              <span key={`word-${segmentIndex}`} className="inline-block whitespace-nowrap">
+                {letters.map((letter, index) => (
+                  <span
+                    key={`${letter}-${index}`}
+                    className="hero-letter"
+                    style={{ animationDelay: `${delayOffset + (segmentOffset + index) * stagger}ms` }}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            );
+          })}
         </span>
-      ))}
     </span>
   );
 }
@@ -334,30 +354,38 @@ function Hero({ onSelect }: ProjectSelectProps) {
         <div className="hero-copy order-2 lg:order-1">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-coral/25 bg-coral/[.07] px-3 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-coral" />
-            <span className="text-[10px] font-bold uppercase tracking-[.18em] text-coral">Independent post-production studio</span>
+            <span className="text-[10px] font-bold uppercase tracking-[.18em] text-coral">
+              <AnimatedLetters text="Independent post-production studio" stagger={7} />
+            </span>
           </div>
-          <h1 aria-label="Make every frame count." className="max-w-[620px] font-display text-[clamp(3.2rem,7vw,5.9rem)] font-extrabold leading-[.99] tracking-[-.075em]">
+          <h1 className="max-w-[620px] font-display text-[clamp(3.2rem,7vw,5.9rem)] font-extrabold leading-[.99] tracking-[-.075em]">
             <AnimatedLetters text="Make every" />
             <br />
             <AnimatedLetters text="frame " delayOffset={330} />
             <AnimatedLetters text="count." delayOffset={510} className="text-coral" />
           </h1>
           <p className="mt-7 max-w-[510px] text-[16px] leading-7 text-zinc-400">
-            Cinematic edits for creators, brands, and the moments that matter. Bring us the footage — we’ll shape the story.
+            <AnimatedLetters text="Cinematic edits for creators, brands, and the moments that matter. Bring us the footage — we’ll shape the story." delayOffset={160} stagger={6} />
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a href="#portfolio" className="group inline-flex items-center gap-3 rounded-md bg-coral px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.13em] text-black transition duration-200 hover:-translate-y-0.5 hover:bg-[#ff8078] active:translate-y-0">
-              Explore our work <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" size={16} />
+              <AnimatedLetters text="Explore our work" delayOffset={240} stagger={12} />
+              <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" size={16} />
             </a>
             <a href="#services" className="group inline-flex items-center gap-2 px-4 py-4 text-[11px] font-bold uppercase tracking-[.13em] text-zinc-300 transition hover:text-white">
-              What we do <ArrowDown className="transition-transform duration-200 group-hover:translate-y-1" size={14} />
+              <AnimatedLetters text="What we do" delayOffset={300} stagger={12} />
+              <ArrowDown className="transition-transform duration-200 group-hover:translate-y-1" size={14} />
             </a>
           </div>
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/[.09] pt-7 sm:grid-cols-4">
-            {stats.map(([value, label]) => (
+            {stats.map(([value, label], index) => (
               <div key={label}>
-                <p className="font-display text-[25px] font-extrabold tracking-[-.05em] text-white">{value}</p>
-                <p className="mt-1 text-[10px] leading-4 text-zinc-500">{label}</p>
+                <p className="font-display text-[25px] font-extrabold tracking-[-.05em] text-white">
+                  <AnimatedLetters text={value} delayOffset={520 + index * 60} stagger={18} />
+                </p>
+                <p className="mt-1 text-[10px] leading-4 text-zinc-500">
+                  <AnimatedLetters text={label} delayOffset={560 + index * 60} stagger={5} />
+                </p>
               </div>
             ))}
           </div>
@@ -379,8 +407,12 @@ function Hero({ onSelect }: ProjectSelectProps) {
               className="group/featured absolute inset-x-5 bottom-5 flex items-end justify-between text-left sm:inset-x-7 sm:bottom-7"
             >
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-coral">Featured work · {featuredProject.category}</p>
-                <p className="mt-2 font-display text-[19px] font-bold tracking-[-.03em]">{featuredProject.title}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-coral">
+                  <AnimatedLetters text={`Featured work · ${featuredProject.category}`} delayOffset={260} stagger={7} />
+                </p>
+                <p className="mt-2 font-display text-[19px] font-bold tracking-[-.03em]">
+                  <AnimatedLetters text={featuredProject.title} delayOffset={380} stagger={14} />
+                </p>
               </div>
               <span className="play-indicator grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm transition duration-200 group-hover/featured:scale-110 group-hover/featured:bg-coral group-hover/featured:text-black">
                 <Play size={16} fill="currentColor" />
@@ -389,7 +421,10 @@ function Hero({ onSelect }: ProjectSelectProps) {
           </div>
           <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-lg border border-white/10 bg-[#151515] px-4 py-3 shadow-xl sm:flex">
             <span className="grid h-9 w-9 place-items-center rounded-md bg-coral/10 text-coral"><Clapperboard size={17} /></span>
-            <div><p className="text-xs font-bold">Story-led editing</p><p className="mt-1 text-[10px] text-zinc-500">Intentional in every frame</p></div>
+            <div>
+              <p className="text-xs font-bold"><AnimatedLetters text="Story-led editing" delayOffset={460} stagger={12} /></p>
+              <p className="mt-1 text-[10px] text-zinc-500"><AnimatedLetters text="Intentional in every frame" delayOffset={540} stagger={6} /></p>
+            </div>
           </div>
         </div>
       </div>
