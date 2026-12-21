@@ -340,7 +340,7 @@ function Hero({ onSelect }: ProjectSelectProps) {
           </div>
         </div>
 
-        <div className="hero-feature-enter group relative mx-auto w-full max-w-[560px] lg:order-2">
+        <div className="hero-feature-enter group order-1 relative mx-auto w-full max-w-[560px] lg:order-2">
           <div className="absolute -inset-4 rounded-2xl border border-white/[.07]" />
           <div className="relative aspect-[1.16/1] overflow-hidden rounded-xl border border-white/10">
             <img
@@ -389,7 +389,7 @@ function Highlights({ onSelect }: ProjectSelectProps) {
             key={item.title}
             onClick={() => onSelect(item)}
             aria-label={`Play ${item.title}`}
-            className="group overflow-hidden rounded-xl border border-white/[.08] bg-[#101010] text-left transition duration-300 hover:-translate-y-1 hover:border-white/20"
+            className="interactive-card group overflow-hidden rounded-xl border border-white/[.08] bg-[#101010] text-left"
           >
             <div className="relative aspect-[1.62/1] overflow-hidden">
               <img src={`https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -444,7 +444,7 @@ function Portfolio({ onSelect }: ProjectSelectProps) {
               key={filter.value}
               aria-pressed={activeFilter === filter.value}
               onClick={() => setActiveFilter(filter.value)}
-              className={`rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition ${
+              className={`rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition duration-200 hover:scale-[1.04] active:scale-[.96] ${
                 activeFilter === filter.value
                   ? "border-coral bg-coral text-black"
                   : "border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
@@ -458,14 +458,15 @@ function Portfolio({ onSelect }: ProjectSelectProps) {
           </span>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
             <button
               type="button"
               key={project.title}
               data-reveal
               onClick={() => onSelect(project)}
-              className="group relative aspect-[1.48/1] overflow-hidden rounded-xl border border-white/[.08] text-left"
+              className="portfolio-card-enter interactive-card group relative aspect-[1.48/1] overflow-hidden rounded-xl border border-white/[.08] text-left"
               aria-label={`Preview ${project.title}`}
+              style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
             >
               <img
                 src={`https://i.ytimg.com/vi/${project.videoId}/hqdefault.jpg`}
@@ -499,9 +500,9 @@ function Services() {
       />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
-          <article data-reveal key={service.title} className="overflow-hidden rounded-xl border border-white/[.08] bg-[#101010]">
+          <article data-reveal key={service.title} className="interactive-card group overflow-hidden rounded-xl border border-white/[.08] bg-[#101010]">
             <div className="relative h-[170px] overflow-hidden">
-              <img src={image(service.image, 800)} alt="" className="h-full w-full object-cover opacity-80" />
+              <img src={image(service.image, 800)} alt="" className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
               <div className="image-overlay absolute inset-0" />
               <span className="absolute bottom-4 left-5 font-display text-[11px] font-extrabold tracking-[.17em] text-white">{String(index + 1).padStart(2, "0")} / 06</span>
             </div>
@@ -903,8 +904,8 @@ function ProjectDialog({ project, onClose }: ProjectDialogProps) {
 
   if (!project) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex={-1} className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-[#111] shadow-2xl">
+    <div className="project-backdrop-enter fixed inset-0 z-50 grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex={-1} className="project-dialog-enter relative w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-[#111] shadow-2xl">
         <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close preview" className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white"><X size={17} /></button>
         {project.videoId ? (
           <iframe
