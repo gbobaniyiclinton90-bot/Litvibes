@@ -237,8 +237,8 @@ function Header() {
               key={href}
               href={href}
               aria-current={activeSection === href.slice(1) ? "location" : undefined}
-              className={`relative py-2 text-[13px] font-medium transition hover:text-white ${
-                activeSection === href.slice(1) ? "text-white after:absolute after:inset-x-0 after:-bottom-[2px] after:h-px after:bg-coral" : "text-zinc-400"
+              className={`relative py-2 text-[13px] font-medium transition hover:text-white after:absolute after:inset-x-0 after:-bottom-[2px] after:h-px after:origin-left after:bg-coral after:transition-transform after:duration-300 ${
+                activeSection === href.slice(1) ? "text-white after:scale-x-100" : "text-zinc-400 after:scale-x-0"
               }`}
             >
               {label}
@@ -246,7 +246,7 @@ function Header() {
           ))}
           <a
             href="#contact"
-            className="rounded-md border border-white/15 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[.13em] transition hover:border-coral hover:text-coral"
+            className="rounded-md border border-white/15 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[.13em] transition duration-200 hover:-translate-y-0.5 hover:border-coral hover:text-coral active:translate-y-0"
           >
             Start a project
           </a>
@@ -262,14 +262,14 @@ function Header() {
         </button>
       </nav>
       {menuOpen && (
-        <div className="border-t border-white/[.08] bg-ink px-5 py-3 md:hidden">
+        <div className="mobile-menu-enter border-t border-white/[.08] bg-ink px-5 py-3 md:hidden">
           {links.map(([label, href]) => (
             <a
               key={href}
               href={href}
               onClick={() => setMenuOpen(false)}
               aria-current={activeSection === href.slice(1) ? "location" : undefined}
-              className={`block border-b border-white/[.07] py-4 text-sm last:border-0 ${
+              className={`block border-b border-white/[.07] py-4 text-sm transition duration-200 hover:translate-x-1 last:border-0 ${
                 activeSection === href.slice(1) ? "text-coral" : "text-zinc-300"
               }`}
             >
@@ -306,9 +306,10 @@ interface ProjectSelectProps {
 function Hero({ onSelect }: ProjectSelectProps) {
   return (
     <section id="home" data-reveal className="relative overflow-hidden border-b border-white/[.06]">
+      <div aria-hidden="true" className="hero-aurora pointer-events-none absolute -left-40 -top-32 h-[560px] w-[760px] opacity-70" />
       <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-60" />
       <div className="section-wrap relative grid min-h-[650px] items-center gap-12 py-16 lg:grid-cols-[1.03fr_.97fr] lg:gap-16 lg:py-20">
-        <div className="order-2 lg:order-1">
+        <div className="hero-copy order-2 lg:order-1">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-coral/25 bg-coral/[.07] px-3 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-coral" />
             <span className="text-[10px] font-bold uppercase tracking-[.18em] text-coral">Independent post-production studio</span>
@@ -322,11 +323,11 @@ function Hero({ onSelect }: ProjectSelectProps) {
             Cinematic edits for creators, brands, and the moments that matter. Bring us the footage — we’ll shape the story.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#portfolio" className="inline-flex items-center gap-3 rounded-md bg-coral px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.13em] text-black transition hover:bg-[#ff8078]">
-              Explore our work <ArrowRight size={16} />
+            <a href="#portfolio" className="group inline-flex items-center gap-3 rounded-md bg-coral px-6 py-4 text-[11px] font-extrabold uppercase tracking-[.13em] text-black transition duration-200 hover:-translate-y-0.5 hover:bg-[#ff8078] active:translate-y-0">
+              Explore our work <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" size={16} />
             </a>
-            <a href="#services" className="inline-flex items-center gap-2 px-4 py-4 text-[11px] font-bold uppercase tracking-[.13em] text-zinc-300 transition hover:text-white">
-              What we do <ArrowDown size={14} />
+            <a href="#services" className="group inline-flex items-center gap-2 px-4 py-4 text-[11px] font-bold uppercase tracking-[.13em] text-zinc-300 transition hover:text-white">
+              What we do <ArrowDown className="transition-transform duration-200 group-hover:translate-y-1" size={14} />
             </a>
           </div>
           <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/[.09] pt-7 sm:grid-cols-4">
@@ -339,26 +340,26 @@ function Hero({ onSelect }: ProjectSelectProps) {
           </div>
         </div>
 
-        <div className="order-1 relative mx-auto w-full max-w-[560px] lg:order-2">
+        <div className="hero-feature-enter group relative mx-auto w-full max-w-[560px] lg:order-2">
           <div className="absolute -inset-4 rounded-2xl border border-white/[.07]" />
           <div className="relative aspect-[1.16/1] overflow-hidden rounded-xl border border-white/10">
             <img
               src={`https://i.ytimg.com/vi/${featuredProject.videoId}/hqdefault.jpg`}
               alt={`${featuredProject.title} video thumbnail`}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
             <button
               type="button"
               onClick={() => onSelect(featuredProject)}
               aria-label={`Play ${featuredProject.title}`}
-              className="absolute inset-x-5 bottom-5 flex items-end justify-between text-left sm:inset-x-7 sm:bottom-7"
+              className="group/featured absolute inset-x-5 bottom-5 flex items-end justify-between text-left sm:inset-x-7 sm:bottom-7"
             >
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-coral">Featured work · {featuredProject.category}</p>
                 <p className="mt-2 font-display text-[19px] font-bold tracking-[-.03em]">{featuredProject.title}</p>
               </div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm">
+              <span className="play-indicator grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm transition duration-200 group-hover/featured:scale-110 group-hover/featured:bg-coral group-hover/featured:text-black">
                 <Play size={16} fill="currentColor" />
               </span>
             </button>
