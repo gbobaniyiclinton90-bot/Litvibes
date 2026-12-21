@@ -39,6 +39,13 @@ interface Service {
   bullets: string[];
 }
 
+interface ContactFormValues {
+  name: string;
+  email: string;
+  service: string;
+  message: string;
+}
+
 type SubmissionStatus =
   | { type: "success" | "error"; message: string }
   | { type: "validation"; message: string; fieldName: string };
@@ -59,6 +66,12 @@ const image = (id: string, width = 1000): string =>
 const contactEmail = "lvedits542@gmail.com";
 const youtubeChannel = "https://youtube.com/@lveditsss";
 const contactEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+const emptyContactForm: ContactFormValues = {
+  name: "",
+  email: "",
+  service: "",
+  message: "",
+};
 
 const portfolioFilters: Array<{ label: string; value: PortfolioFilter }> = [
   { label: "All work", value: "all" },
@@ -517,9 +530,15 @@ function Services() {
 }
 
 function Contact() {
+  const [formValues, setFormValues] = useState<ContactFormValues>(emptyContactForm);
   const [status, setStatus] = useState<SubmissionStatus | null>(null);
   const [isSending, setIsSending] = useState(false);
   const closeStatus = useCallback(() => setStatus(null), []);
+
+  function updateFormValue(field: keyof ContactFormValues, value: string) {
+    setFormValues((currentValues) => ({ ...currentValues, [field]: value }));
+    if (status?.type === "validation") setStatus(null);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -547,6 +566,10 @@ function Contact() {
     }
 
     const formData = new FormData(form);
+    formData.set("name", formValues.name);
+    formData.set("email", formValues.email);
+    formData.set("service", formValues.service);
+    formData.set("message", formValues.message);
     formData.set("_subject", `New project enquiry from ${formData.get("name")}`);
     formData.set("_template", "table");
     setIsSending(true);
@@ -572,7 +595,7 @@ function Contact() {
         throw new Error(providerMessage);
       }
 
-      form.reset();
+      setFormValues(emptyContactForm);
       setStatus({
         type: "success",
         message:
@@ -629,23 +652,22 @@ function Contact() {
           <form
             noValidate
             onSubmit={handleSubmit}
-            onChange={() => status?.type === "validation" && setStatus(null)}
             className="flex flex-col gap-4 p-6 sm:p-9"
           >
             <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
                 Your name
-                <input required name="name" autoComplete="name" placeholder="Name" aria-invalid={status?.type === "validation" && status.fieldName === "name" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
+                <input required name="name" autoComplete="name" placeholder="Name" value={formValues.name} onChange={(event) => updateFormValue("name", event.currentTarget.value)} aria-invalid={status?.type === "validation" && status.fieldName === "name" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
               </label>
               <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
                 Email address
-                <input required type="email" name="email" autoComplete="email" placeholder="you@example.com" aria-invalid={status?.type === "validation" && status.fieldName === "email" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
+                <input required type="email" name="email" autoComplete="email" placeholder="you@example.com" value={formValues.email} onChange={(event) => updateFormValue("email", event.currentTarget.value)} aria-invalid={status?.type === "validation" && status.fieldName === "email" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
               </label>
             </div>
             <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
               What kind of project?
-              <select name="service" defaultValue="" required aria-invalid={status?.type === "validation" && status.fieldName === "service" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition focus:border-coral/70">
+              <select name="service" value={formValues.service} onChange={(event) => updateFormValue("service", event.currentTarget.value)} required aria-invalid={status?.type === "validation" && status.fieldName === "service" || undefined} className="mt-2 block h-12 w-full rounded-md border border-white/[.1] bg-[#191919] px-4 text-sm normal-case tracking-normal text-white outline-none transition focus:border-coral/70">
                 <option value="" disabled>Select a service</option>
                 <option>Wedding film</option>
                 <option>Event highlight</option>
@@ -656,7 +678,7 @@ function Contact() {
             </label>
             <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
               Tell us about it
-              <textarea required name="message" minLength={10} maxLength={3000} rows={5} placeholder="What are you making, when do you need it, and what should it feel like?" aria-invalid={status?.type === "validation" && status.fieldName === "message" || undefined} className="mt-2 block w-full resize-y rounded-md border border-white/[.1] bg-[#191919] px-4 py-3 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
+              <textarea required name="message" minLength={10} maxLength={3000} rows={5} placeholder="What are you making, when do you need it, and what should it feel like?" value={formValues.message} onChange={(event) => updateFormValue("message", event.currentTarget.value)} aria-invalid={status?.type === "validation" && status.fieldName === "message" || undefined} className="mt-2 block w-full resize-y rounded-md border border-white/[.1] bg-[#191919] px-4 py-3 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
             </label>
             <button disabled={isSending} type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-coral px-6 text-[10px] font-extrabold uppercase tracking-[.16em] text-black transition hover:bg-[#ff8078] disabled:cursor-wait disabled:opacity-70">
               {isSending ? <>Sending your enquiry <LoaderCircle size={15} className="animate-spin" /></> : <>Send your enquiry <Send size={14} /></>}
