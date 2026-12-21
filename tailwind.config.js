@@ -11,7 +11,7 @@ export default {
       },
       fontFamily: {
         sans: ["DM Sans", "sans-serif"],
-        display: ["Manrope", "sans-serif"],
+        display: ["Sora", "sans-serif"],
       },
     },
   },

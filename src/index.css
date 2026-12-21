@@ -4,6 +4,7 @@
 
 :root {
   font-family: "DM Sans", sans-serif;
+  font-weight: 500;
   color: #f7f7f8;
   background: #080808;
   font-synthesis: none;
@@ -172,7 +173,7 @@ select[aria-invalid="true"] {
 }
 
 .section-title {
-  font-family: "Manrope", sans-serif;
+  font-family: "Sora", sans-serif;
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.055em;
