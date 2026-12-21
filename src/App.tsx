@@ -351,7 +351,7 @@ function Hero({ onSelect }: ProjectSelectProps) {
       <div aria-hidden="true" className="hero-aurora pointer-events-none absolute -left-40 -top-32 h-[560px] w-[760px] opacity-70" />
       <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-60" />
       <div className="section-wrap relative grid min-h-[650px] items-center gap-12 py-16 lg:grid-cols-[1.03fr_.97fr] lg:gap-16 lg:py-20">
-        <div className="hero-copy order-2 lg:order-1">
+        <div className="hero-copy order-1 lg:order-1">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-coral/25 bg-coral/[.07] px-3 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-coral" />
             <span className="text-[10px] font-bold uppercase tracking-[.18em] text-coral">
@@ -391,7 +391,7 @@ function Hero({ onSelect }: ProjectSelectProps) {
           </div>
         </div>
 
-        <div className="hero-feature-enter group order-1 relative mx-auto w-full max-w-[560px] lg:order-2">
+        <div className="hero-feature-enter group order-2 relative mx-auto w-full max-w-[560px] lg:order-2">
           <div className="absolute -inset-4 rounded-2xl border border-white/[.07]" />
           <div className="relative aspect-[1.16/1] overflow-hidden rounded-xl border border-white/10">
             <img
