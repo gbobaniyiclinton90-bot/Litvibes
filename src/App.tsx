@@ -441,7 +441,7 @@ function Portfolio({ onSelect }: ProjectSelectProps) {
           </span>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-          {visibleProjects.map((project, index) => (
+          {visibleProjects.map((project) => (
             <button
               type="button"
               key={project.title}
@@ -526,7 +526,7 @@ function Contact() {
     const form = event.currentTarget;
     const invalidField = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
     if (invalidField) {
-      const fieldMessages = {
+      const fieldMessages: Record<string, string> = {
         name: "Please enter your name so LV Edits knows who to reply to.",
         email: invalidField.validity.typeMismatch
           ? "Please enter a valid email address so LV Edits can get back to you."
@@ -632,7 +632,7 @@ function Contact() {
             onChange={() => status?.type === "validation" && setStatus(null)}
             className="flex flex-col gap-4 p-6 sm:p-9"
           >
-            <input name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hidden" />
+            <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
                 Your name
@@ -656,7 +656,7 @@ function Contact() {
             </label>
             <label className="text-[10px] font-bold uppercase tracking-[.14em] text-zinc-400">
               Tell us about it
-              <textarea required name="message" minLength="10" maxLength="3000" rows="5" placeholder="What are you making, when do you need it, and what should it feel like?" aria-invalid={status?.type === "validation" && status.fieldName === "message" || undefined} className="mt-2 block w-full resize-y rounded-md border border-white/[.1] bg-[#191919] px-4 py-3 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
+              <textarea required name="message" minLength={10} maxLength={3000} rows={5} placeholder="What are you making, when do you need it, and what should it feel like?" aria-invalid={status?.type === "validation" && status.fieldName === "message" || undefined} className="mt-2 block w-full resize-y rounded-md border border-white/[.1] bg-[#191919] px-4 py-3 text-sm normal-case tracking-normal text-white outline-none transition placeholder:text-zinc-600 focus:border-coral/70" />
             </label>
             <button disabled={isSending} type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-coral px-6 text-[10px] font-extrabold uppercase tracking-[.16em] text-black transition hover:bg-[#ff8078] disabled:cursor-wait disabled:opacity-70">
               {isSending ? <>Sending your enquiry <LoaderCircle size={15} className="animate-spin" /></> : <>Send your enquiry <Send size={14} /></>}
@@ -678,8 +678,8 @@ interface SubmissionDialogProps {
 }
 
 function SubmissionDialog({ status, onClose }: SubmissionDialogProps) {
-  const dialogRef = useRef(null);
-  const closeButtonRef = useRef(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!status) return undefined;
@@ -713,7 +713,7 @@ function SubmissionDialog({ status, onClose }: SubmissionDialogProps) {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      previousFocus?.focus?.();
+      previousFocus?.focus();
     };
   }, [status, onClose]);
 
@@ -838,8 +838,8 @@ interface ProjectDialogProps {
 }
 
 function ProjectDialog({ project, onClose }: ProjectDialogProps) {
-  const dialogRef = useRef(null);
-  const closeButtonRef = useRef(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -871,14 +871,14 @@ function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
-      previousFocus?.focus?.();
+      previousFocus?.focus();
     };
   }, [project, onClose]);
 
   if (!project) return null;
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex="-1" className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-[#111] shadow-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" tabIndex={-1} className="relative w-full max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-[#111] shadow-2xl">
         <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close preview" className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/40 text-white"><X size={17} /></button>
         {project.videoId ? (
           <iframe
@@ -889,9 +889,9 @@ function ProjectDialog({ project, onClose }: ProjectDialogProps) {
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
-        ) : (
+        ) : project.image ? (
           <img src={image(project.image, 1400)} alt="" className="aspect-video w-full object-cover" />
-        )}
+        ) : null}
         <div className="p-6 sm:p-8">
           <p className="eyebrow">{project.category} · PROJECT PREVIEW</p>
           <h2 id="project-title" className="mt-3 font-display text-2xl font-extrabold tracking-[-.04em]">{project.title}</h2>
