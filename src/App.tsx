@@ -183,8 +183,8 @@ const stats = [
 
 function BrandMark() {
   return (
-    <a className="flex items-center gap-3 text-white" href="#home" aria-label="LV Edits home">
-      <span className="grid h-10 w-10 place-items-center rounded-lg bg-coral text-[13px] font-extrabold tracking-[-.08em] text-black">
+    <a className="group flex items-center gap-3 text-white" href="#home" aria-label="LV Edits home">
+      <span className="grid h-10 w-10 place-items-center rounded-lg bg-coral text-[13px] font-extrabold tracking-[-.08em] text-black transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-105">
         LV
       </span>
       <span className="font-display text-[15px] font-bold tracking-[-.03em]">LV Edits</span>
@@ -255,7 +255,7 @@ function Header() {
           type="button"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="grid h-10 w-10 place-items-center rounded-md border border-white/10 md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-md border border-white/10 transition duration-200 hover:border-coral hover:text-coral active:scale-95 md:hidden"
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? <X size={19} /> : <Menu size={19} />}
@@ -303,6 +303,28 @@ interface ProjectSelectProps {
   onSelect: (project: Project) => void;
 }
 
+interface AnimatedLettersProps {
+  text: string;
+  delayOffset?: number;
+  className?: string;
+}
+
+function AnimatedLetters({ text, delayOffset = 0, className = "" }: AnimatedLettersProps) {
+  return (
+    <span aria-hidden="true" className={className}>
+      {Array.from(text).map((letter, index) => (
+        <span
+          key={index}
+          className="hero-letter"
+          style={{ animationDelay: `${delayOffset + index * 30}ms` }}
+        >
+          {letter === " " ? "\u00a0" : letter}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function Hero({ onSelect }: ProjectSelectProps) {
   return (
     <section id="home" data-reveal className="relative overflow-hidden border-b border-white/[.06]">
@@ -314,10 +336,11 @@ function Hero({ onSelect }: ProjectSelectProps) {
             <span className="h-1.5 w-1.5 rounded-full bg-coral" />
             <span className="text-[10px] font-bold uppercase tracking-[.18em] text-coral">Independent post-production studio</span>
           </div>
-          <h1 className="max-w-[620px] font-display text-[clamp(3.2rem,7vw,5.9rem)] font-extrabold leading-[.99] tracking-[-.075em]">
-            Make every
+          <h1 aria-label="Make every frame count." className="max-w-[620px] font-display text-[clamp(3.2rem,7vw,5.9rem)] font-extrabold leading-[.99] tracking-[-.075em]">
+            <AnimatedLetters text="Make every" />
             <br />
-            frame <span className="text-coral">count.</span>
+            <AnimatedLetters text="frame " delayOffset={330} />
+            <AnimatedLetters text="count." delayOffset={510} className="text-coral" />
           </h1>
           <p className="mt-7 max-w-[510px] text-[16px] leading-7 text-zinc-400">
             Cinematic edits for creators, brands, and the moments that matter. Bring us the footage — we’ll shape the story.
@@ -397,7 +420,7 @@ function Highlights({ onSelect }: ProjectSelectProps) {
               <span className="absolute bottom-4 left-5 text-[10px] font-bold uppercase tracking-[.16em] text-white/85">{item.type}</span>
               <span className="absolute right-4 top-4 text-xs font-semibold text-white/60">0{index + 1}</span>
               <span className="absolute inset-0 grid place-items-center text-white opacity-0 transition group-hover:opacity-100">
-                <span className="grid h-12 w-12 place-items-center rounded-full border border-white/50 bg-black/35 backdrop-blur"><Play size={16} fill="currentColor" /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-full border border-white/50 bg-black/35 backdrop-blur transition duration-300 group-hover:scale-110 group-hover:border-coral group-hover:bg-coral group-hover:text-black"><Play size={16} fill="currentColor" /></span>
               </span>
             </div>
             <div className="p-5">
@@ -475,7 +498,7 @@ function Portfolio({ onSelect }: ProjectSelectProps) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/10 opacity-90 transition group-hover:opacity-100" />
               <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[9px] font-bold tracking-[.16em] text-white/90 backdrop-blur-sm">{project.category}</span>
-              <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-black/20 text-white opacity-0 transition group-hover:opacity-100">
+              <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-black/20 text-white opacity-0 transition duration-300 group-hover:scale-110 group-hover:opacity-100">
                 <Play size={13} fill="currentColor" />
               </span>
               <div className="absolute inset-x-5 bottom-5">
@@ -514,8 +537,8 @@ function Services() {
                   <li key={bullet} className="flex items-center gap-2 text-[10px] text-zinc-400"><Check size={12} className="shrink-0 text-coral" />{bullet}</li>
                 ))}
               </ul>
-              <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em] text-zinc-300 transition hover:text-coral">
-                Discuss your project <ArrowRight size={13} />
+              <a href="#contact" className="group mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em] text-zinc-300 transition hover:text-coral">
+                Discuss your project <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" size={13} />
               </a>
             </div>
           </article>
@@ -963,7 +986,7 @@ function PageControls({ progress, showBackToTop }: PageControlsProps) {
             })
           }
           aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-30 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#171717]/90 text-white shadow-xl backdrop-blur transition hover:border-coral hover:text-coral"
+          className="fixed bottom-5 right-5 z-30 grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#171717]/90 text-white shadow-xl backdrop-blur transition duration-200 hover:-translate-y-1 hover:rotate-6 hover:border-coral hover:text-coral active:translate-y-0"
         >
           <ChevronUp size={19} />
         </button>

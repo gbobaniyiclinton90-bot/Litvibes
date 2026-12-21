@@ -85,6 +85,11 @@ select[aria-invalid="true"] {
 .hero-copy > *:nth-child(4) { animation-delay: 220ms; }
 .hero-copy > *:nth-child(5) { animation-delay: 290ms; }
 
+.hero-letter {
+  display: inline-block;
+  animation: hero-letter-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .hero-feature-enter {
   animation: hero-feature-enter 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both;
 }
@@ -129,8 +134,13 @@ select[aria-invalid="true"] {
 }
 
 @keyframes hero-copy-enter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes hero-letter-enter {
+  from { opacity: 0; transform: translateY(0.45em) rotate(3deg); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
 }
 
 @keyframes hero-feature-enter {
@@ -149,8 +159,8 @@ select[aria-invalid="true"] {
 }
 
 @keyframes portfolio-card-enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
 }
 
 .eyebrow {
