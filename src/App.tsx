@@ -113,12 +113,17 @@ const highlights: Highlight[] = [
   },
 ];
 
+const featuredProject: Project = {
+  title: "WEDDING HIGHLIGHT",
+  category: "WEDDING HIGHLIGHT",
+  videoId: "GJn0_B6m40o",
+};
+
 const projects: Project[] = [
   { title: "A LOVE STORY WORTH REMEMBERING", category: "WEDDING FILM", videoId: "xjXr1-c1FpI" },
   { title: "WEDDING TEASER", category: "WEDDING TEASER", videoId: "FTfLTpohJqY" },
   { title: "A BEAUTIFUL WEDDING FILM", category: "WEDDING FILM", videoId: "eCxVPlCmISY" },
   { title: "CINEMATIC WEDDING FILMS", category: "WEDDING FILM", videoId: "akaSWDPE65Y" },
-  { title: "WEDDING HIGHLIGHT", category: "WEDDING HIGHLIGHT", videoId: "xjXr1-c1FpI" },
   { title: "EVENT RECAP", category: "EVENT FILM", videoId: "EBx5vSseYZI" },
   { title: "EXCLUSIVE WEDDING TRAILER", category: "WEDDING TRAILER", videoId: "3-3ZXCNV7HY" },
   { title: "COMMERCIAL EDIT", category: "COMMERCIAL", videoId: "fyzxCp5Xfqg" },
@@ -299,8 +304,6 @@ interface ProjectSelectProps {
 }
 
 function Hero({ onSelect }: ProjectSelectProps) {
-  const featuredProject = projects[0];
-
   return (
     <section id="home" data-reveal className="relative overflow-hidden border-b border-white/[.06]">
       <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-60" />
