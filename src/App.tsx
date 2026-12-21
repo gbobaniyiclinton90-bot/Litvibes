@@ -118,7 +118,7 @@ const projects: Project[] = [
   { title: "WEDDING TEASER", category: "WEDDING TEASER", videoId: "FTfLTpohJqY" },
   { title: "A BEAUTIFUL WEDDING FILM", category: "WEDDING FILM", videoId: "eCxVPlCmISY" },
   { title: "CINEMATIC WEDDING FILMS", category: "WEDDING FILM", videoId: "akaSWDPE65Y" },
-  { title: "WEDDING HIGHLIGHT", category: "WEDDING HIGHLIGHT", videoId: "GJn0_B6m40o" },
+  { title: "WEDDING HIGHLIGHT", category: "WEDDING HIGHLIGHT", videoId: "xjXr1-c1FpI" },
   { title: "EVENT RECAP", category: "EVENT FILM", videoId: "EBx5vSseYZI" },
   { title: "EXCLUSIVE WEDDING TRAILER", category: "WEDDING TRAILER", videoId: "3-3ZXCNV7HY" },
   { title: "COMMERCIAL EDIT", category: "COMMERCIAL", videoId: "fyzxCp5Xfqg" },
